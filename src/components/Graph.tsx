@@ -15,6 +15,7 @@ import {
 } from '../data'
 import { CourseCard } from './CourseCard'
 import { IconFit, IconHand, IconMinus, IconPlus } from './icons'
+import { grafoDisciplinas } from '../grafo'
 
 interface T {
   x: number
@@ -105,9 +106,15 @@ export function Graph({
 
   const edges = useMemo(() => {
     const list: { from: string; to: string }[] = []
-    COURSES.forEach((c) => c.prereqs.forEach((p) => list.push({ from: p, to: c.id })))
-    return list
-  }, [])
+
+    grafoDisciplinas.dependentes.forEach((destinos, origem) => {
+      destinos.forEach((destino) => {
+        list.push({ from: origem, to: destino })
+      })
+    })
+
+  return list
+}, [])
 
   const sel = byId[selectedId]
   const kind = (e: { from: string; to: string }) =>
