@@ -18,9 +18,6 @@ import { PlanningPanel, type StatusFilter } from './components/planningPanel'
 import { IconSpark } from './components/icons'
 import { ordenarTopologicamente } from './algoritmos/ordenacaoTopologica'
 import { grafoDisciplinas } from './grafo'
-import { ordenarTopologicamente } from './algoritmos/ordenacaoTopologica'
-import { grafoDisciplinas } from './grafo'
-import { CourseCard } from './components/CourseCard'
 
 export default function App() {
   const [view, setView] = useState<ViewMode>('graph')
