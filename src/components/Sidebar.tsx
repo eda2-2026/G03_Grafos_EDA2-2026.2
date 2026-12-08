@@ -16,8 +16,6 @@ export function Sidebar({
   filter,
   onFilter,
   counts,
-  types,
-  onTypes,
   plan,
   onRemove,
   onSelect,
@@ -29,8 +27,6 @@ export function Sidebar({
   filter: StatusFilter
   onFilter: (f: StatusFilter) => void
   counts: Record<StatusFilter, number>
-  types: { required: boolean; optional: boolean }
-  onTypes: (t: { required: boolean; optional: boolean }) => void
   plan: string[]
   onRemove: (id: string) => void
   onSelect: (id: string) => void
@@ -68,12 +64,6 @@ export function Sidebar({
               </button>
             )
           })}
-        </div>
-
-        <SectionTitle>Tipo</SectionTitle>
-        <div className="flex flex-col gap-1">
-          <Check label="Obrigatórias" checked={types.required} onChange={(v) => onTypes({ ...types, required: v })} />
-          <Check label="Optativas" checked={types.optional} onChange={(v) => onTypes({ ...types, optional: v })} />
         </div>
 
         <div className="-mx-4 my-5 h-px bg-slate-200" />
@@ -140,18 +130,6 @@ export function Sidebar({
 
 function SectionTitle({ children }: { children: string }) {
   return <h3 className="mb-2 mt-5 text-[10.5px] font-semibold uppercase tracking-[0.07em] text-slate-400">{children}</h3>
-}
-
-function Check({ label, checked, onChange }: { label: string; checked: boolean; onChange: (v: boolean) => void }) {
-  return (
-    <label className="flex cursor-pointer items-center gap-2.5 rounded-md px-1 py-1 text-[13px] text-slate-700 hover:bg-slate-50">
-      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="peer sr-only" />
-      <span className="grid size-4 place-items-center rounded-[5px] border border-slate-300 bg-white text-white transition peer-checked:border-blue-600 peer-checked:bg-blue-600 peer-focus-visible:ring-[3px] peer-focus-visible:ring-blue-500/25">
-        {checked && <IconCheck size={11} strokeWidth={3.5} />}
-      </span>
-      {label}
-    </label>
-  )
 }
 
 export type { Status }

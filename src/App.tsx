@@ -23,7 +23,6 @@ export default function App() {
   const [plan, setPlan] = useState<string[]>(INITIAL_PLAN)
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState<StatusFilter>('all')
-  const [types, setTypes] = useState({ required: true, optional: true })
   const [toast, setToast] = useState<string | null>(null)
 
   useEffect(() => {
@@ -49,17 +48,28 @@ export default function App() {
   }, [statuses])
 
   const dimmedIds = useMemo(() => {
-    const q = normalize(query.trim())
-    const out = new Set<string>()
-    COURSES.forEach((c) => {
-      const s = statuses[c.id]
-      const okQ = !q || normalize(c.title).includes(q) || normalize(c.id).includes(q)
-      const okS = filter === 'all' || (filter === 'available' ? s === 'available' || s === 'planned' : s === filter)
-      const okT = c.optional ? types.optional : types.required
-      if (!(okQ && okS && okT)) out.add(c.id)
-    })
-    return out
-  }, [query, filter, types, statuses])
+  const q = normalize(query.trim())
+  const out = new Set<string>()
+
+  COURSES.forEach((c) => {
+    const s = statuses[c.id]
+
+    const okQ =
+      !q ||
+      normalize(c.title).includes(q) ||
+      normalize(c.id).includes(q)
+
+    const okS =
+      filter === 'all' ||
+      (filter === 'available'
+        ? s === 'available' || s === 'planned'
+        : s === filter)
+
+    if (!(okQ && okS)) out.add(c.id)
+  })
+
+  return out
+}, [query, filter, statuses])
 
   const semesterCredits = SEMESTERS.map((_, i) => COURSES.filter((c) => c.sem === i).reduce((s, c) => s + c.credits, 0))
 
@@ -104,8 +114,6 @@ export default function App() {
           filter={filter}
           onFilter={setFilter}
           counts={counts}
-          types={types}
-          onTypes={setTypes}
           plan={plan}
           onRemove={(id) => setPlan((p) => p.filter((x) => x !== id))}
           onSelect={sel}

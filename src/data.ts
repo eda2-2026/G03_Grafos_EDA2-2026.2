@@ -63,14 +63,6 @@ export const COURSES: Course[] = [
   { id: "FGA0304", title: "Projeto Integrador de Engenharia 2", credits: 6, sem: 8, row: 6, prereqs: ["FGA0303"], ementa: "Continuação do projeto interdisciplinar com desenvolvimento, integração e validação da solução." },
   { id: "FGA0318", title: "Atividade de Extensão em Engenharia de Software", credits: 3, sem: 9, row: 0, prereqs: ["FGA0304"], ementa: "Projeto de extensão universitária aplicando a engenharia de software a demandas da comunidade." },
   { id: "FGA0290", title: "Trabalho de Conclusão de Curso 2", credits: 6, sem: 9, row: 5, prereqs: ["FGA0287"], ementa: "Execução, redação e defesa pública do trabalho de conclusão de curso." },
-  { id: "OPT-01", title: "Optativa", credits: 4, sem: 6, row: 4, optional: true, prereqs: [], ementa: "Disciplina optativa escolhida pelo estudante para complementar a formação em áreas de interesse do curso." },
-  { id: "OPT-02", title: "Optativa", credits: 4, sem: 6, row: 5, optional: true, prereqs: [], ementa: "Disciplina optativa escolhida pelo estudante para complementar a formação em áreas de interesse do curso." },
-  { id: "OPT-03", title: "Optativa", credits: 4, sem: 7, row: 4, optional: true, prereqs: [], ementa: "Disciplina optativa escolhida pelo estudante para complementar a formação em áreas de interesse do curso." },
-  { id: "OPT-04", title: "Optativa", credits: 4, sem: 8, row: 2, optional: true, prereqs: [], ementa: "Disciplina optativa escolhida pelo estudante para complementar a formação em áreas de interesse do curso." },
-  { id: "OPT-05", title: "Optativa", credits: 4, sem: 8, row: 3, optional: true, prereqs: [], ementa: "Disciplina optativa escolhida pelo estudante para complementar a formação em áreas de interesse do curso." },
-  { id: "OPT-06", title: "Optativa", credits: 4, sem: 8, row: 4, optional: true, prereqs: [], ementa: "Disciplina optativa escolhida pelo estudante para complementar a formação em áreas de interesse do curso." },
-  { id: "OPT-07", title: "Optativa", credits: 4, sem: 9, row: 3, optional: true, prereqs: [], ementa: "Disciplina optativa escolhida pelo estudante para complementar a formação em áreas de interesse do curso." },
-  { id: "OPT-08", title: "Optativa", credits: 4, sem: 9, row: 4, optional: true, prereqs: [], ementa: "Disciplina optativa escolhida pelo estudante para complementar a formação em áreas de interesse do curso." },
 ]
 
 export const INITIAL_PLAN = ['FGA0315', 'FGA0314', 'FGA0211', 'FGA0060']
