@@ -1,5 +1,8 @@
 import { COURSES, STATUS_LABEL, byId, type Course, type Status } from '../data'
 import { IconBook, IconCalendar, IconCheck, IconClock, IconLock } from './icons'
+import { useMemo } from 'react'
+import { grafoDisciplinas } from '../grafo'
+import { obterPrerequisitosDFS } from '../algoritmos/dfs'
 
 const PILL: Record<Status, string> = {
   done: 'bg-emerald-50 text-emerald-700 ring-emerald-200',
@@ -32,6 +35,13 @@ export function Inspector({
   const status = statuses[course.id]
   const unlocks = COURSES.filter((c) => c.prereqs.includes(course.id))
   const missing = course.prereqs.filter((p) => !byId[p].done)
+  const prerequisitosIndiretos = useMemo(() => {
+  const diretos = new Set(course.prereqs)
+
+  return obterPrerequisitosDFS(grafoDisciplinas, course.id).filter(
+    (id) => !diretos.has(id),
+  )
+}, [course.id, course.prereqs])
 
   const cta =
     status === 'planned'
@@ -77,6 +87,30 @@ export function Inspector({
             <ul className="flex flex-col gap-2">
               {course.prereqs.map((id) => (
                 <Row key={id} course={byId[id]} status={statuses[id]} onSelect={onSelect} accent="bg-emerald-500" />
+              ))}
+            </ul>
+          )}
+          
+        </section>
+          <section className="border-b border-slate-200 px-5 py-5">
+          <H count={prerequisitosIndiretos.length}>
+            Pré-requisitos Indiretos — DFS
+          </H>
+
+          {prerequisitosIndiretos.length === 0 ? (
+            <p className="text-[13px] text-slate-500">
+              Sem pré-requisitos indiretos.
+            </p>
+          ) : (
+            <ul className="flex flex-col gap-2">
+              {prerequisitosIndiretos.map((id) => (
+                <Row
+                  key={id}
+                  course={byId[id]}
+                  status={statuses[id]}
+                  onSelect={onSelect}
+                  accent="bg-emerald-500"
+                />
               ))}
             </ul>
           )}

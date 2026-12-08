@@ -16,6 +16,7 @@ import {
 import { CourseCard } from './CourseCard'
 import { IconFit, IconHand, IconMinus, IconPlus } from './icons'
 import { grafoDisciplinas } from '../grafo'
+import { obterPrerequisitosDFS } from '../algoritmos/dfs'
 
 interface T {
   x: number
@@ -116,9 +117,21 @@ export function Graph({
   return list
 }, [])
 
-  const sel = byId[selectedId]
-  const kind = (e: { from: string; to: string }) =>
-    e.to === selectedId ? 'in' : e.from === selectedId ? 'out' : 'idle'
+  const prerequisitos = useMemo(
+  () => new Set(obterPrerequisitosDFS(grafoDisciplinas, selectedId)),
+  [selectedId],
+)
+
+const kind = (e: { from: string; to: string }) => {
+  const pertenceACadeia =
+    prerequisitos.has(e.from) &&
+    (e.to === selectedId || prerequisitos.has(e.to))
+
+  if (pertenceACadeia) return 'in'
+  if (e.from === selectedId) return 'out'
+
+  return 'idle'
+}
 
   const sorted = [...edges].sort((a, b) => (kind(a) === 'idle' ? 0 : 1) - (kind(b) === 'idle' ? 0 : 1))
 
@@ -223,7 +236,13 @@ export function Graph({
             course={c}
             status={statuses[c.id]}
             selected={c.id === selectedId}
-            relation={sel.prereqs.includes(c.id) ? 'incoming' : c.prereqs.includes(selectedId) ? 'outgoing' : null}
+            relation={
+              prerequisitos.has(c.id)
+                ? 'incoming'
+                : c.prereqs.includes(selectedId)
+                  ? 'outgoing'
+                  : null
+            }
             dimmed={dimmedIds.has(c.id)}
             onSelect={() => onSelect(c.id)}
             className="absolute"
