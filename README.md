@@ -159,4 +159,4 @@ No PowerShell, caso haja bloqueio de scripts, use `pnpm.cmd` no lugar de `pnpm`.
 
 ## Apresentação em vídeo
 
-Link da apresentação: a adicionar.
+Link da apresentação: https://youtu.be/811cvL_JQA8.
