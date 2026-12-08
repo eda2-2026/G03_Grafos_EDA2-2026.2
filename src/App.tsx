@@ -14,8 +14,13 @@ import { CourseCard } from './components/CourseCard'
 import { Graph } from './components/Graph'
 import { Header, type ViewMode } from './components/Header'
 import { Inspector } from './components/Inspector'
-import { Sidebar, type StatusFilter } from './components/Sidebar'
+import { PlanningPanel, type StatusFilter } from './components/planningPanel'
 import { IconSpark } from './components/icons'
+import { ordenarTopologicamente } from './algoritmos/ordenacaoTopologica'
+import { grafoDisciplinas } from './grafo'
+import { ordenarTopologicamente } from './algoritmos/ordenacaoTopologica'
+import { grafoDisciplinas } from './grafo'
+import { CourseCard } from './components/CourseCard'
 
 export default function App() {
   const [view, setView] = useState<ViewMode>('graph')
@@ -76,6 +81,11 @@ export default function App() {
     return out
   }, [plan])
 
+  const topological = useMemo(
+    () => ordenarTopologicamente(grafoDisciplinas),
+    [],
+  )
+
   const togglePlan = (id: string) =>
     setPlan((p) => (p.includes(id) ? p.filter((x) => x !== id) : statuses[id] === 'available' ? [...p, id] : p))
 
@@ -98,7 +108,7 @@ export default function App() {
     <div className="flex h-screen min-w-[1280px] flex-col bg-canvas">
       <Header view={view} onView={setView} onSimulate={simulate} doneCredits={doneCredits} totalCredits={TOTAL_CREDITS} />
       <div className="flex min-h-0 flex-1">
-        <Sidebar
+        <PlanningPanel
           query={query}
           onQuery={setQuery}
           filter={filter}
@@ -122,7 +132,7 @@ export default function App() {
               onSelect={sel}
               semesterCredits={semesterCredits}
             />
-          ) : (
+          ) : view === 'grid' ? (
             <div className="thin-scroll grid h-full auto-cols-[180px] grid-flow-col items-start gap-3 overflow-auto p-5">
               {SEMESTERS.map((s, i) => (
                 <section key={s} className="flex flex-col gap-2.5 rounded-2xl border border-slate-200/80 bg-white/60 p-3">
@@ -143,6 +153,48 @@ export default function App() {
                   ))}
                 </section>
               ))}
+            </div>
+          ) : (
+            <div className="thin-scroll h-full overflow-auto p-5">
+              <div className="mx-auto max-w-[900px]">
+                <div className="mb-4 flex items-end justify-between">
+                  <div>
+                    <p className="text-[10.5px] font-semibold uppercase tracking-[0.07em] text-slate-400">Algoritmo Kahn</p>
+                    <h2 className="mt-1 text-[18px] font-semibold text-slate-900">Ordem topológica das disciplinas</h2>
+                  </div>
+                  <span className={`rounded-full px-2.5 py-1 text-[11.5px] font-semibold ${topological.possuiCiclo ? 'bg-red-50 text-red-700' : 'bg-emerald-50 text-emerald-700'}`}>
+                    {topological.possuiCiclo ? 'Ciclo detectado' : `${topological.ordem.length} disciplinas ordenadas`}
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2.5">
+                  {topological.ordem.map((id, index) => {
+                    const course = byId[id]
+                    const status = statuses[id]
+                    return (
+                      <button
+                        key={id}
+                        type="button"
+                        onClick={() => sel(id)}
+                        className={`flex items-center gap-3 rounded-xl border bg-white px-3 py-2.5 text-left transition-colors ${
+                          id === selectedId ? 'border-slate-400 shadow-sm' : 'border-slate-200 hover:border-slate-300'
+                        }`}
+                      >
+                        <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-slate-100 text-[12px] font-semibold tabular-nums text-slate-600">
+                          {index + 1}
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-[13px] font-semibold text-slate-900">{course.title}</span>
+                          <span className="block text-[11px] tabular-nums text-slate-500">{course.id} · nível {topological.niveis.get(id) ?? 0}</span>
+                        </span>
+                        <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10.5px] font-semibold text-slate-600">
+                          {status === 'done' ? 'Concluída' : status === 'planned' ? 'Planejada' : status === 'available' ? 'Disponível' : 'Bloqueada'}
+                        </span>
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
             </div>
           )}
 

@@ -16,6 +16,8 @@ export function Sidebar({
   filter,
   onFilter,
   counts,
+  types,
+  onTypes,
   plan,
   onRemove,
   onSelect,
@@ -27,6 +29,8 @@ export function Sidebar({
   filter: StatusFilter
   onFilter: (f: StatusFilter) => void
   counts: Record<StatusFilter, number>
+  types: { required: boolean; optional: boolean }
+  onTypes: (types: { required: boolean; optional: boolean }) => void
   plan: string[]
   onRemove: (id: string) => void
   onSelect: (id: string) => void
@@ -64,6 +68,27 @@ export function Sidebar({
               </button>
             )
           })}
+        </div>
+
+        <SectionTitle>Tipo</SectionTitle>
+        <div className="flex gap-2">
+          {([
+            ['required', 'Obrigatórias'],
+            ['optional', 'Optativas'],
+          ] as const).map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => onTypes({ ...types, [key]: !types[key] })}
+              className={`flex h-7 flex-1 items-center justify-center rounded-lg border text-[12px] font-medium transition-colors ${
+                types[key]
+                  ? 'border-slate-900 bg-slate-900 text-white'
+                  : 'border-slate-200 bg-white text-slate-500 hover:border-slate-300'
+              }`}
+            >
+              {label}
+            </button>
+          ))}
         </div>
 
         <div className="-mx-4 my-5 h-px bg-slate-200" />

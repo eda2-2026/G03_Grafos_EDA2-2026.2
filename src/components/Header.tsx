@@ -1,6 +1,6 @@
 import { IconChevronDown, IconGraph, IconGrid, IconSpark } from './icons'
 
-export type ViewMode = 'graph' | 'grid'
+export type ViewMode = 'graph' | 'grid' | 'topological'
 
 export function Header({
   view,
@@ -48,6 +48,7 @@ export function Header({
           [
             ['graph', 'Visualização em Grafo', IconGraph],
             ['grid', 'Grade Semestral', IconGrid],
+            ['topological', 'Ordenação Topológica', IconGraph],
           ] as const
         ).map(([id, label, Icon]) => (
           <button
